@@ -13,10 +13,10 @@ class AuthRepository {
     required String login,
     required String password,
   }) async {
-    final res = await _api.post(ApiConstants.login, data: {
-      'login': login,
-      'password': password,
-    });
+    final res = await _api.post(
+      ApiConstants.login,
+      data: {'login': login, 'password': password},
+    );
     final data = res.data as Map<String, dynamic>;
     final token = data['token']?.toString() ?? '';
     await _storage.saveToken(token);
@@ -48,13 +48,16 @@ class AuthRepository {
       'password_confirmation': passwordConfirmation,
       'role': role,
       if (gender != null && gender.isNotEmpty) 'gender': gender,
-      if (dateOfBirth != null && dateOfBirth.isNotEmpty) 'date_of_birth': dateOfBirth,
+      if (dateOfBirth != null && dateOfBirth.isNotEmpty)
+        'date_of_birth': dateOfBirth,
       if (city != null && city.isNotEmpty) 'city': city,
-      if (specializationId != null) 'specialization_id': specializationId,
-      if (qualifications != null && qualifications.isNotEmpty) 'qualifications': qualifications,
-      if (licenseNumber != null && licenseNumber.isNotEmpty) 'license_number': licenseNumber,
-      if (experienceYears != null) 'experience_years': experienceYears,
-      if (consultationFee != null) 'consultation_fee': consultationFee,
+      'specialization_id': ?specializationId,
+      if (qualifications != null && qualifications.isNotEmpty)
+        'qualifications': qualifications,
+      if (licenseNumber != null && licenseNumber.isNotEmpty)
+        'license_number': licenseNumber,
+      'experience_years': ?experienceYears,
+      'consultation_fee': ?consultationFee,
     };
     final res = await _api.post(ApiConstants.register, data: payload);
     final data = res.data as Map<String, dynamic>;
@@ -81,15 +84,21 @@ class AuthRepository {
     required String password,
     required String passwordConfirmation,
   }) async {
-    await _api.put(ApiConstants.changePassword, data: {
-      'current_password': currentPassword,
-      'password': password,
-      'password_confirmation': passwordConfirmation,
-    });
+    await _api.put(
+      ApiConstants.changePassword,
+      data: {
+        'current_password': currentPassword,
+        'password': password,
+        'password_confirmation': passwordConfirmation,
+      },
+    );
   }
 
   Future<String> forgotPassword(String email) async {
-    final res = await _api.post(ApiConstants.forgotPassword, data: {'email': email});
+    final res = await _api.post(
+      ApiConstants.forgotPassword,
+      data: {'email': email},
+    );
     return (res.data as Map<String, dynamic>)['message']?.toString() ??
         'If the email exists, a reset link has been sent.';
   }

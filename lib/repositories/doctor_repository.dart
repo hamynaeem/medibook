@@ -19,36 +19,49 @@ class DoctorRepository {
     int page = 1,
     int perPage = 20,
   }) async {
-    final res = await _api.get(ApiConstants.doctors, queryParameters: {
-      if (search != null && search.trim().isNotEmpty) 'search': search.trim(),
-      if (specializationId != null) 'specialization_id': specializationId,
-      if (clinicId != null) 'clinic_id': clinicId,
-      if (city != null && city.trim().isNotEmpty) 'city': city.trim(),
-      if (maxFee != null) 'max_fee': maxFee,
-      if (minRating != null) 'min_rating': minRating,
-      if (sort != null && sort.isNotEmpty) 'sort': sort,
-      'page': page,
-      'per_page': perPage,
-    });
-    final list = (res.data as Map<String, dynamic>)['data'] as List<dynamic>? ?? [];
-    return list.whereType<Map<String, dynamic>>().map(DoctorModel.fromJson).toList();
+    final res = await _api.get(
+      ApiConstants.doctors,
+      queryParameters: {
+        if (search != null && search.trim().isNotEmpty) 'search': search.trim(),
+        'specialization_id': ?specializationId,
+        'clinic_id': ?clinicId,
+        if (city != null && city.trim().isNotEmpty) 'city': city.trim(),
+        'max_fee': ?maxFee,
+        'min_rating': ?minRating,
+        if (sort != null && sort.isNotEmpty) 'sort': sort,
+        'page': page,
+        'per_page': perPage,
+      },
+    );
+    final list =
+        (res.data as Map<String, dynamic>)['data'] as List<dynamic>? ?? [];
+    return list
+        .whereType<Map<String, dynamic>>()
+        .map(DoctorModel.fromJson)
+        .toList();
   }
 
   Future<DoctorModel> getDoctorDetail(int id) async {
     final res = await _api.get('${ApiConstants.doctors}/$id');
-    final data = (res.data as Map<String, dynamic>)['data'] as Map<String, dynamic>;
+    final data =
+        (res.data as Map<String, dynamic>)['data'] as Map<String, dynamic>;
     return DoctorModel.fromJson(data);
   }
 
   Future<List<ReviewModel>> getDoctorReviews(int id) async {
     final res = await _api.get('${ApiConstants.doctors}/$id/reviews');
-    final list = (res.data as Map<String, dynamic>)['data'] as List<dynamic>? ?? [];
-    return list.whereType<Map<String, dynamic>>().map(ReviewModel.fromJson).toList();
+    final list =
+        (res.data as Map<String, dynamic>)['data'] as List<dynamic>? ?? [];
+    return list
+        .whereType<Map<String, dynamic>>()
+        .map(ReviewModel.fromJson)
+        .toList();
   }
 
   Future<List<SpecializationModel>> getSpecializations() async {
     final res = await _api.get(ApiConstants.specializations);
-    final list = (res.data as Map<String, dynamic>)['data'] as List<dynamic>? ?? [];
+    final list =
+        (res.data as Map<String, dynamic>)['data'] as List<dynamic>? ?? [];
     return list
         .whereType<Map<String, dynamic>>()
         .map(SpecializationModel.fromJson)
@@ -57,13 +70,18 @@ class DoctorRepository {
 
   Future<List<ClinicModel>> getClinics() async {
     final res = await _api.get(ApiConstants.clinics);
-    final list = (res.data as Map<String, dynamic>)['data'] as List<dynamic>? ?? [];
-    return list.whereType<Map<String, dynamic>>().map(ClinicModel.fromJson).toList();
+    final list =
+        (res.data as Map<String, dynamic>)['data'] as List<dynamic>? ?? [];
+    return list
+        .whereType<Map<String, dynamic>>()
+        .map(ClinicModel.fromJson)
+        .toList();
   }
 
   Future<List<HealthArticleModel>> getArticles() async {
     final res = await _api.get(ApiConstants.articles);
-    final list = (res.data as Map<String, dynamic>)['data'] as List<dynamic>? ?? [];
+    final list =
+        (res.data as Map<String, dynamic>)['data'] as List<dynamic>? ?? [];
     return list
         .whereType<Map<String, dynamic>>()
         .map(HealthArticleModel.fromJson)
@@ -77,12 +95,10 @@ class DoctorRepository {
   }) async {
     final res = await _api.get(
       '${ApiConstants.doctors}/$doctorId/availability',
-      queryParameters: {
-        'clinic_id': clinicId,
-        'date': date,
-      },
+      queryParameters: {'clinic_id': clinicId, 'date': date},
     );
-    final list = (res.data as Map<String, dynamic>)['slots'] as List<dynamic>? ?? [];
+    final list =
+        (res.data as Map<String, dynamic>)['slots'] as List<dynamic>? ?? [];
     return list
         .whereType<Map<String, dynamic>>()
         .map(AvailabilitySlot.fromJson)
@@ -91,8 +107,12 @@ class DoctorRepository {
 
   Future<List<DoctorModel>> getFavorites() async {
     final res = await _api.get(ApiConstants.favorites);
-    final list = (res.data as Map<String, dynamic>)['data'] as List<dynamic>? ?? [];
-    return list.whereType<Map<String, dynamic>>().map(DoctorModel.fromJson).toList();
+    final list =
+        (res.data as Map<String, dynamic>)['data'] as List<dynamic>? ?? [];
+    return list
+        .whereType<Map<String, dynamic>>()
+        .map(DoctorModel.fromJson)
+        .toList();
   }
 
   Future<bool> toggleFavorite(int doctorId) async {

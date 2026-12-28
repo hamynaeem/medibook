@@ -44,13 +44,23 @@ class DoctorScheduleScreen extends StatelessWidget {
                         ),
                         child: Text(
                           s.dayName.substring(0, 3).toUpperCase(),
-                          style: const TextStyle(color: AppColors.primary, fontWeight: FontWeight.w800, fontSize: 12),
+                          style: const TextStyle(
+                            color: AppColors.primary,
+                            fontWeight: FontWeight.w800,
+                            fontSize: 12,
+                          ),
                         ),
                       ),
-                      title: Text('${s.startTime} – ${s.endTime} (${s.slotDurationMinutes}m slots)', style: const TextStyle(fontWeight: FontWeight.w700)),
+                      title: Text(
+                        '${s.startTime} – ${s.endTime} (${s.slotDurationMinutes}m slots)',
+                        style: const TextStyle(fontWeight: FontWeight.w700),
+                      ),
                       subtitle: Text(s.clinicName),
                       trailing: IconButton(
-                        icon: const Icon(Icons.delete_outline, color: AppColors.error),
+                        icon: const Icon(
+                          Icons.delete_outline,
+                          color: AppColors.error,
+                        ),
                         onPressed: () => provider.removeSchedule(s.id),
                       ),
                     ),
@@ -80,14 +90,21 @@ class DoctorScheduleScreen extends StatelessWidget {
               children: [
                 if (clinics.isNotEmpty)
                   DropdownButtonFormField<int>(
-                    value: clinicId,
+                    initialValue: clinicId,
                     decoration: const InputDecoration(labelText: 'Clinic'),
-                    items: clinics.map((c) => DropdownMenuItem(value: c.id, child: Text(c.name))).toList(),
+                    items: clinics
+                        .map(
+                          (c) => DropdownMenuItem(
+                            value: c.id,
+                            child: Text(c.name),
+                          ),
+                        )
+                        .toList(),
                     onChanged: (v) => setState(() => clinicId = v),
                   ),
                 const SizedBox(height: 10),
                 DropdownButtonFormField<int>(
-                  value: dayOfWeek,
+                  initialValue: dayOfWeek,
                   decoration: const InputDecoration(labelText: 'Day of Week'),
                   items: const [
                     DropdownMenuItem(value: 1, child: Text('Monday')),
@@ -101,32 +118,59 @@ class DoctorScheduleScreen extends StatelessWidget {
                   onChanged: (v) => setState(() => dayOfWeek = v ?? 1),
                 ),
                 const SizedBox(height: 10),
-                TextField(controller: startCtrl, decoration: const InputDecoration(labelText: 'Start Time (HH:MM)')),
+                TextField(
+                  controller: startCtrl,
+                  decoration: const InputDecoration(
+                    labelText: 'Start Time (HH:MM)',
+                  ),
+                ),
                 const SizedBox(height: 10),
-                TextField(controller: endCtrl, decoration: const InputDecoration(labelText: 'End Time (HH:MM)')),
+                TextField(
+                  controller: endCtrl,
+                  decoration: const InputDecoration(
+                    labelText: 'End Time (HH:MM)',
+                  ),
+                ),
                 const SizedBox(height: 10),
-                TextField(controller: durationCtrl, keyboardType: TextInputType.number, decoration: const InputDecoration(labelText: 'Slot Duration (minutes)')),
+                TextField(
+                  controller: durationCtrl,
+                  keyboardType: TextInputType.number,
+                  decoration: const InputDecoration(
+                    labelText: 'Slot Duration (minutes)',
+                  ),
+                ),
               ],
             ),
           ),
           actions: [
-            TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
+            TextButton(
+              onPressed: () => Navigator.pop(ctx),
+              child: const Text('Cancel'),
+            ),
             ElevatedButton(
               style: ElevatedButton.styleFrom(minimumSize: const Size(90, 40)),
               onPressed: () async {
                 if (clinicId == null) return;
-                final ok = await context.read<AppointmentProvider>().addSchedule({
-                  'clinic_id': clinicId,
-                  'day_of_week': dayOfWeek,
-                  'start_time': startCtrl.text.trim(),
-                  'end_time': endCtrl.text.trim(),
-                  'slot_duration_minutes': int.tryParse(durationCtrl.text.trim()) ?? 30,
-                });
+                final ok = await context
+                    .read<AppointmentProvider>()
+                    .addSchedule({
+                      'clinic_id': clinicId,
+                      'day_of_week': dayOfWeek,
+                      'start_time': startCtrl.text.trim(),
+                      'end_time': endCtrl.text.trim(),
+                      'slot_duration_minutes':
+                          int.tryParse(durationCtrl.text.trim()) ?? 30,
+                    });
                 if (ctx.mounted) {
                   Navigator.pop(ctx);
                   if (!ok) {
                     ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(content: Text(context.read<AppointmentProvider>().error ?? 'Schedule conflict')),
+                      SnackBar(
+                        content: Text(
+                          context.read<AppointmentProvider>().error ??
+                              'Schedule conflict',
+                        ),
+                      ),
                     );
                   }
                 }

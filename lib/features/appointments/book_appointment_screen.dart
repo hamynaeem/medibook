@@ -14,7 +14,11 @@ class BookAppointmentScreen extends StatefulWidget {
   final int doctorId;
   final DoctorModel? initialDoctor;
 
-  const BookAppointmentScreen({super.key, required this.doctorId, this.initialDoctor});
+  const BookAppointmentScreen({
+    super.key,
+    required this.doctorId,
+    this.initialDoctor,
+  });
 
   @override
   State<BookAppointmentScreen> createState() => _BookAppointmentScreenState();
@@ -45,12 +49,17 @@ class _BookAppointmentScreenState extends State<BookAppointmentScreen> {
 
   Future<void> _initData() async {
     try {
-      final doc = widget.initialDoctor ??
-          await context.read<DoctorProvider>().repository.getDoctorDetail(widget.doctorId);
+      final doc =
+          widget.initialDoctor ??
+          await context.read<DoctorProvider>().repository.getDoctorDetail(
+            widget.doctorId,
+          );
       if (!mounted) return;
       setState(() {
         _doctor = doc;
-        _selectedClinicId = doc.clinics.isNotEmpty ? doc.clinics.first.id : null;
+        _selectedClinicId = doc.clinics.isNotEmpty
+            ? doc.clinics.first.id
+            : null;
         _loadingDoctor = false;
       });
       if (_selectedClinicId != null) {
@@ -59,7 +68,9 @@ class _BookAppointmentScreenState extends State<BookAppointmentScreen> {
     } catch (e) {
       if (mounted) {
         setState(() => _loadingDoctor = false);
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.toString())));
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(e.toString())));
       }
     }
   }
@@ -72,7 +83,10 @@ class _BookAppointmentScreenState extends State<BookAppointmentScreen> {
     });
     try {
       final dateStr = DateFormat('yyyy-MM-dd').format(_selectedDate);
-      final slots = await context.read<DoctorProvider>().repository.getAvailability(
+      final slots = await context
+          .read<DoctorProvider>()
+          .repository
+          .getAvailability(
             doctorId: widget.doctorId,
             clinicId: _selectedClinicId!,
             date: dateStr,
@@ -80,7 +94,9 @@ class _BookAppointmentScreenState extends State<BookAppointmentScreen> {
       if (mounted) setState(() => _slots = slots);
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.toString())));
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(e.toString())));
       }
     } finally {
       if (mounted) setState(() => _loadingSlots = false);
@@ -88,7 +104,8 @@ class _BookAppointmentScreenState extends State<BookAppointmentScreen> {
   }
 
   Future<void> _confirmBooking() async {
-    if (_doctor == null || _selectedClinicId == null || _selectedSlot == null) return;
+    if (_doctor == null || _selectedClinicId == null || _selectedSlot == null)
+      return;
     setState(() => _booking = true);
     final dateStr = DateFormat('yyyy-MM-dd').format(_selectedDate);
     final apptProvider = context.read<AppointmentProvider>();
@@ -107,10 +124,16 @@ class _BookAppointmentScreenState extends State<BookAppointmentScreen> {
         context: context,
         barrierDismissible: false,
         builder: (ctx) => AlertDialog(
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(18),
+          ),
           title: const Row(
             children: [
-              Icon(Icons.check_circle_rounded, color: AppColors.success, size: 28),
+              Icon(
+                Icons.check_circle_rounded,
+                color: AppColors.success,
+                size: 28,
+              ),
               SizedBox(width: 8),
               Text('Booking Confirmed'),
             ],
@@ -119,14 +142,26 @@ class _BookAppointmentScreenState extends State<BookAppointmentScreen> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Reference: ${result.referenceNumber}', style: const TextStyle(fontWeight: FontWeight.w800, color: AppColors.primary)),
+              Text(
+                'Reference: ${result.referenceNumber}',
+                style: const TextStyle(
+                  fontWeight: FontWeight.w800,
+                  color: AppColors.primary,
+                ),
+              ),
               const SizedBox(height: 8),
               Text('Doctor: ${result.doctorName}'),
               Text('Clinic: ${result.clinicName}'),
               Text('Date: ${result.appointmentDate} at ${result.startTime}'),
               Text('Fee: \$${result.consultationFee.toStringAsFixed(0)}'),
               const SizedBox(height: 8),
-              const Text('Status: Pending doctor confirmation', style: TextStyle(fontSize: 12.5, color: AppColors.textSecondaryLight)),
+              const Text(
+                'Status: Pending doctor confirmation',
+                style: TextStyle(
+                  fontSize: 12.5,
+                  color: AppColors.textSecondaryLight,
+                ),
+              ),
             ],
           ),
           actions: [
@@ -143,7 +178,10 @@ class _BookAppointmentScreenState extends State<BookAppointmentScreen> {
       );
     } else if (apptProvider.error != null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(apptProvider.error!), backgroundColor: AppColors.error),
+        SnackBar(
+          content: Text(apptProvider.error!),
+          backgroundColor: AppColors.error,
+        ),
       );
       await _fetchSlots();
     }
@@ -154,7 +192,10 @@ class _BookAppointmentScreenState extends State<BookAppointmentScreen> {
     if (_loadingDoctor) return const Scaffold(body: LoadingWidget());
     final doc = _doctor;
     if (doc == null) {
-      return Scaffold(appBar: AppBar(), body: const Center(child: Text('Doctor unavailable')));
+      return Scaffold(
+        appBar: AppBar(),
+        body: const Center(child: Text('Doctor unavailable')),
+      );
     }
 
     return Scaffold(
@@ -164,18 +205,31 @@ class _BookAppointmentScreenState extends State<BookAppointmentScreen> {
         children: [
           Card(
             child: ListTile(
-              title: Text(doc.name, style: const TextStyle(fontWeight: FontWeight.w800)),
-              subtitle: Text('${doc.specializationName} • \$${doc.consultationFee.toStringAsFixed(0)}'),
+              title: Text(
+                doc.name,
+                style: const TextStyle(fontWeight: FontWeight.w800),
+              ),
+              subtitle: Text(
+                '${doc.specializationName} • \$${doc.consultationFee.toStringAsFixed(0)}',
+              ),
             ),
           ),
           const SizedBox(height: 18),
-          const Text('1. Select Clinic', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 15)),
+          const Text(
+            '1. Select Clinic',
+            style: TextStyle(fontWeight: FontWeight.w800, fontSize: 15),
+          ),
           const SizedBox(height: 8),
           DropdownButtonFormField<int>(
-            value: _selectedClinicId,
+            initialValue: _selectedClinicId,
             decoration: const InputDecoration(),
             items: doc.clinics
-                .map((c) => DropdownMenuItem(value: c.id, child: Text('${c.name} (${c.city ?? ''})')))
+                .map(
+                  (c) => DropdownMenuItem(
+                    value: c.id,
+                    child: Text('${c.name} (${c.city ?? ''})'),
+                  ),
+                )
                 .toList(),
             onChanged: (v) {
               setState(() => _selectedClinicId = v);
@@ -183,7 +237,10 @@ class _BookAppointmentScreenState extends State<BookAppointmentScreen> {
             },
           ),
           const SizedBox(height: 18),
-          const Text('2. Select Date', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 15)),
+          const Text(
+            '2. Select Date',
+            style: TextStyle(fontWeight: FontWeight.w800, fontSize: 15),
+          ),
           const SizedBox(height: 8),
           DateSelector(
             selectedDate: _selectedDate,
@@ -193,10 +250,16 @@ class _BookAppointmentScreenState extends State<BookAppointmentScreen> {
             },
           ),
           const SizedBox(height: 18),
-          const Text('3. Select Available Slot', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 15)),
+          const Text(
+            '3. Select Available Slot',
+            style: TextStyle(fontWeight: FontWeight.w800, fontSize: 15),
+          ),
           const SizedBox(height: 8),
           if (_loadingSlots)
-            const Padding(padding: EdgeInsets.all(20), child: LoadingWidget(message: 'Checking live availability...'))
+            const Padding(
+              padding: EdgeInsets.all(20),
+              child: LoadingWidget(message: 'Checking live availability...'),
+            )
           else
             TimeSlotSelector(
               slots: _slots,
@@ -204,12 +267,17 @@ class _BookAppointmentScreenState extends State<BookAppointmentScreen> {
               onSelected: (slot) => setState(() => _selectedSlot = slot),
             ),
           const SizedBox(height: 18),
-          const Text('4. Reason for Visit (optional)', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 15)),
+          const Text(
+            '4. Reason for Visit (optional)',
+            style: TextStyle(fontWeight: FontWeight.w800, fontSize: 15),
+          ),
           const SizedBox(height: 8),
           TextField(
             controller: _reasonCtrl,
             maxLines: 3,
-            decoration: const InputDecoration(hintText: 'Briefly describe your symptoms or reason...'),
+            decoration: const InputDecoration(
+              hintText: 'Briefly describe your symptoms or reason...',
+            ),
           ),
           const SizedBox(height: 24),
           CustomButton(
