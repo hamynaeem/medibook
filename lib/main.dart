@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import 'core/localization/app_localizations.dart';
 import 'core/network/api_client.dart';
@@ -60,7 +61,7 @@ class _MediBookAppState extends State<MediBookApp> {
   late final AuthProvider _authProvider;
   late final DoctorProvider _doctorProvider;
   late final AppointmentProvider _appointmentProvider;
-  late final _router;
+  late final GoRouter _router;
 
   @override
   void initState() {
