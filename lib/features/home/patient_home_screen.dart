@@ -93,7 +93,7 @@ class PatientHomeScreen extends StatelessWidget {
                         child: ListView.separated(
                           scrollDirection: Axis.horizontal,
                           itemCount: doctorProvider.specializations.length,
-                          separatorBuilder: (_, __) => const SizedBox(width: 10),
+                          separatorBuilder: (_, _) => const SizedBox(width: 10),
                           itemBuilder: (_, i) {
                             final spec = doctorProvider.specializations[i];
                             return SpecializationCard(
@@ -128,7 +128,7 @@ class PatientHomeScreen extends StatelessWidget {
                         child: ListView.separated(
                           scrollDirection: Axis.horizontal,
                           itemCount: doctorProvider.clinics.length,
-                          separatorBuilder: (_, __) => const SizedBox(width: 10),
+                          separatorBuilder: (_, _) => const SizedBox(width: 10),
                           itemBuilder: (_, i) {
                             final c = doctorProvider.clinics[i];
                             return Container(

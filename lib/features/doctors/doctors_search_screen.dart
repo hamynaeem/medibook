@@ -136,7 +136,7 @@ class _DoctorsSearchScreenState extends State<DoctorsSearchScreen> {
                         : ListView.separated(
                             padding: const EdgeInsets.all(16),
                             itemCount: provider.doctors.length,
-                            separatorBuilder: (_, __) => const SizedBox(height: 10),
+                            separatorBuilder: (_, _) => const SizedBox(height: 10),
                             itemBuilder: (_, i) {
                               final doc = provider.doctors[i];
                               return DoctorCard(

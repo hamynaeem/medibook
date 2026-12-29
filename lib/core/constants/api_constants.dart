@@ -2,11 +2,12 @@ class ApiConstants {
   ApiConstants._();
 
   /// Override at build/run time with:
-  /// flutter run --dart-define=API_BASE_URL=http://192.168.1.10:8000/api/v1
+  /// flutter run --dart-define=API_BASE_URL=http://10.0.2.2:8000/api/v1        (Emulator)
+  /// flutter run --dart-define=API_BASE_URL=http://192.168.18.55:8000/api/v1   (Physical Phone)
   /// flutter build apk --release --dart-define=API_BASE_URL=https://api.medibook.app/api/v1
   static const String defaultBaseUrl = String.fromEnvironment(
     'API_BASE_URL',
-    defaultValue: 'http://10.0.2.2:8000/api/v1',
+    defaultValue: 'http://192.168.18.55:8000/api/v1',
   );
 
   static const Duration connectTimeout = Duration(seconds: 15);

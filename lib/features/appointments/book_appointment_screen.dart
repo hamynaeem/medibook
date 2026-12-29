@@ -104,8 +104,9 @@ class _BookAppointmentScreenState extends State<BookAppointmentScreen> {
   }
 
   Future<void> _confirmBooking() async {
-    if (_doctor == null || _selectedClinicId == null || _selectedSlot == null)
+    if (_doctor == null || _selectedClinicId == null || _selectedSlot == null) {
       return;
+    }
     setState(() => _booking = true);
     final dateStr = DateFormat('yyyy-MM-dd').format(_selectedDate);
     final apptProvider = context.read<AppointmentProvider>();

@@ -36,10 +36,12 @@ class _RegisterScreenState extends State<RegisterScreen> {
   void initState() {
     super.initState();
     Future.microtask(() {
-      if (mounted)
-        context.read<DoctorProvider>().repository.getSpecializations().then(
-          (_) {},
-        );
+      if (mounted) {
+        final dp = context.read<DoctorProvider>();
+        if (dp.specializations.isEmpty) {
+          dp.loadHomeData();
+        }
+      }
     });
   }
 

@@ -157,8 +157,8 @@ class _DoctorAvatar extends StatelessWidget {
           width: size,
           height: size,
           fit: BoxFit.cover,
-          placeholder: (_, __) => _fallback(initials),
-          errorWidget: (_, __, ___) => _fallback(initials),
+          placeholder: (_, _) => _fallback(initials),
+          errorWidget: (_, _, _) => _fallback(initials),
         ),
       );
     }

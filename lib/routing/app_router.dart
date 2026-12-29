@@ -27,11 +27,11 @@ GoRouter buildAppRouter(AuthProvider authProvider) {
       return null;
     },
     routes: [
-      GoRoute(path: '/login', builder: (_, __) => const LoginScreen()),
-      GoRoute(path: '/register', builder: (_, __) => const RegisterScreen()),
-      GoRoute(path: '/forgot-password', builder: (_, __) => const ForgotPasswordScreen()),
-      GoRoute(path: '/home', builder: (_, __) => const PatientShell()),
-      GoRoute(path: '/doctor', builder: (_, __) => const DoctorShell()),
+      GoRoute(path: '/login', builder: (_, _) => const LoginScreen()),
+      GoRoute(path: '/register', builder: (_, _) => const RegisterScreen()),
+      GoRoute(path: '/forgot-password', builder: (_, _) => const ForgotPasswordScreen()),
+      GoRoute(path: '/home', builder: (_, _) => const PatientShell()),
+      GoRoute(path: '/doctor', builder: (_, _) => const DoctorShell()),
       GoRoute(
         path: '/doctor-detail/:id',
         builder: (_, state) => DoctorDetailScreen(
